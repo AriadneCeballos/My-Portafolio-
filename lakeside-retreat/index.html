@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lakeside Retreat · Yoga, Sound Healing &amp; Lakeside Stays in Langford, BC</title>
+  <meta name="description" content="Lakeside Retreat in Langford, BC: yoga classes, sound healing, chakra balancing and private lakeside stays for two. Come to the lake and find your health.">
+  <meta name="theme-color" content="#425A6D">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header is-over">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Lakeside Retreat, back to top">Lakeside Retreat</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <span class="nav-toggle-bars" aria-hidden="true"><span></span></span>
+        Menu
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="#classes">Classes</a></li>
+          <li><a href="#healing">Healing</a></li>
+          <li><a href="#passes">Passes</a></li>
+          <li><a href="#stays">Stays</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a class="btn btn--quiet btn--sm" href="admin.html">Admin</a>
+          <button class="btn btn--sm" type="button" data-book>Book now</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-media photo">
+        <img data-photo id="hero-img" alt="The lake and grounds at Lakeside Retreat in Langford" fetchpriority="high">
+      </div>
+      <div class="container hero-content">
+        <h1 id="hero-title">Come to the lake and find your health</h1>
+        <p class="hero-lead">Yoga, sound healing and quiet lakeside stays for two in Langford, on Vancouver Island.</p>
+        <div class="hero-actions">
+          <button class="btn btn--peach" type="button" data-book>Book a class</button>
+          <a class="btn btn--line-light" href="#stays">See the retreat for two</a>
+        </div>
+        <a class="rating" id="rating-link" target="_blank" rel="noopener">
+          <span class="stars" aria-hidden="true" id="rating-stars"></span>
+          <span id="rating-text"></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="week" aria-labelledby="week-title">
+      <div class="container">
+        <div class="week-panel">
+          <div class="week-head">
+            <h2 id="week-title">This week at the lake</h2>
+            <p>Eight mats per class. Spots update as people book.</p>
+          </div>
+          <ol class="week-list" id="week-list"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="notice-band" id="announcements" aria-label="Announcements" hidden>
+      <div class="container">
+        <div class="notice-list" id="notice-list"></div>
+      </div>
+    </section>
+
+    <section class="section" id="classes" aria-labelledby="classes-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="classes-title">Classes</h2>
+          <p>Small groups, slow pace, real attention. Drop in for CA$30 or use a Flexi pass.</p>
+        </div>
+        <div class="class-list" id="class-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section--sage" id="healing" aria-labelledby="healing-title">
+      <div class="container healing-layout">
+        <div class="healing-aside">
+          <h2 id="healing-title">Healing sessions</h2>
+          <p>Sound, vibration and stillness, guided by Janis Hernandez, Certified Sound Healing Practitioner. Ask about a session and we will find a time that suits you.</p>
+          <div class="photo healing-photo"><img data-photo id="healing-img" alt="Singing bowls set up for a sound healing session" loading="lazy"></div>
+        </div>
+        <ul class="menu" id="healing-grid"></ul>
+      </div>
+    </section>
+
+    <section class="section" id="passes" aria-labelledby="passes-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="passes-title">Flexi passes</h2>
+          <p>Your code arrives the moment you buy. Use it for any group class and check the balance whenever you like.</p>
+        </div>
+        <div class="pass-row" id="pass-grid"></div>
+
+        <div class="tools">
+          <div class="tool">
+            <h3>Check your pass balance</h3>
+            <form class="inline-form" id="balance-form" novalidate>
+              <div class="field">
+                <label for="balance-code">Pass code</label>
+                <input id="balance-code" name="code" autocomplete="off" spellcheck="false" required aria-describedby="balance-hint">
+                <span class="hint" id="balance-hint">It looks like LX-AB12-CD34</span>
+              </div>
+              <button class="btn" type="submit">Check balance</button>
+            </form>
+            <div class="result" id="balance-result" aria-live="polite"></div>
+          </div>
+          <div class="tool">
+            <h3>Change or cancel a booking</h3>
+            <form class="form" id="manage-form" novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <label for="manage-ref">Booking reference</label>
+                  <input id="manage-ref" name="ref" autocomplete="off" spellcheck="false" required>
+                </div>
+                <div class="field">
+                  <label for="manage-email">Email</label>
+                  <input id="manage-email" name="email" type="email" autocomplete="email" required>
+                </div>
+              </div>
+              <button class="btn btn--line" type="submit">Find booking</button>
+            </form>
+            <div class="result" id="manage-result" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stays" id="stays" aria-labelledby="stays-title">
+      <div class="stay-split">
+        <div class="photo stay-photo"><img data-photo id="stay-img" alt="The dock and lake at Lakeside Retreat" loading="lazy"></div>
+        <div class="stay-body">
+          <h2 id="stays-title">Retreat for 2</h2>
+          <p class="stay-lede">A lakeside house for the two of you, with a private yoga class or a healing session included. Stay two nights or longer, and add meals and classes as you book.</p>
+          <p class="stay-price"><span class="price" id="stay-price"></span> <span id="stay-sub"></span></p>
+          <ul class="check-list" id="stay-includes"></ul>
+          <button class="btn btn--peach" type="button" data-book="stay">Reserve your stay</button>
+          <p class="stay-note">Two of our three houses can be booked for any given night.</p>
+        </div>
+      </div>
+      <div class="container">
+        <div class="houses" id="house-grid"></div>
+        <div class="gallery" id="gallery"></div>
+      </div>
+    </section>
+
+    <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="container reviews-inner">
+        <div class="reviews-summary">
+          <h2 id="reviews-title">Guest reviews</h2>
+          <p class="reviews-score"><span class="reviews-number" id="reviews-number"></span><span class="stars stars--lg" id="reviews-stars" aria-hidden="true"></span></p>
+          <p class="reviews-count" id="reviews-count"></p>
+          <div class="reviews-actions">
+            <a class="btn btn--peach" id="reviews-all" target="_blank" rel="noopener"></a>
+            <a class="btn btn--line-light" id="reviews-write" target="_blank" rel="noopener">Write a review<span class="sr-only"> on Google (opens in a new tab)</span></a>
+          </div>
+        </div>
+        <div class="reviews-list" id="testimonial-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="about-title">Your teachers</h2>
+        </div>
+        <div class="people">
+          <article class="person">
+            <div class="photo"><img data-photo id="janis-img" alt="Janis Hernandez, founder of Lakeside Retreat" loading="lazy"></div>
+            <div class="person-body">
+              <h3>Janis Hernandez</h3>
+              <p class="creds">Founder, RYT-500, Certified Sound Healing Practitioner</p>
+              <p>Janis created Lakeside Retreat as a place where body and mind can rest at the same time. Her classes and healing sessions blend gentle movement, breath and sound, so guests leave lighter than they arrived.</p>
+              <p>She teaches Restorative Yoga, Gentle Flow, private classes and the Friday Sound Healing Session.</p>
+            </div>
+          </article>
+          <article class="person">
+            <div class="photo"><img data-photo id="angie-img" alt="Angie Grey, yoga teacher at Lakeside Retreat" loading="lazy"></div>
+            <div class="person-body">
+              <h3>Angie Grey</h3>
+              <p class="creds">200-hour certified in 2025, more than 10 years of practice</p>
+              <p>Angie brings over a decade of personal practice to the mat. Her teaching is patient and grounded, with plenty of room to settle into each posture.</p>
+              <p>Join her for Yin Yoga on Tuesdays at 6:15 PM.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-band" id="quotes" aria-label="Words to carry with you" hidden>
+      <div class="container">
+        <figure class="quote-figure">
+          <blockquote id="quote-text"></blockquote>
+          <figcaption id="quote-author"></figcaption>
+        </figure>
+        <div class="quote-dots" id="quote-dots"></div>
+      </div>
+    </section>
+
+    <section class="section" id="visit" aria-labelledby="visit-title">
+      <div class="container visit">
+        <div>
+          <h2 id="visit-title">Opening hours</h2>
+          <table class="hours-table">
+            <caption class="sr-only">Opening hours</caption>
+            <tbody id="hours-body"></tbody>
+          </table>
+        </div>
+        <div>
+          <h2>Find us</h2>
+          <ul class="contact-list" id="contact-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-wrap">
+        <div>
+          <h2 id="contact-title">Write to us</h2>
+          <p class="muted">Questions about classes, healing sessions or a stay? Janis reads every message and replies personally.</p>
+          <p class="policy-note" id="policy-contact"></p>
+        </div>
+        <form class="form" id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="c-name">Name</label>
+              <input id="c-name" name="name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="c-email">Email</label>
+              <input id="c-email" name="email" type="email" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-subject">Subject</label>
+            <input id="c-subject" name="subject" required>
+          </div>
+          <div class="field">
+            <label for="c-message">Message</label>
+            <textarea id="c-message" name="message" required></textarea>
+          </div>
+          <div><button class="btn" type="submit">Send message</button></div>
+          <div id="contact-result" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="subscribe" aria-labelledby="subscribe-title">
+      <div class="container subscribe-inner">
+        <div>
+          <h2 id="subscribe-title">Letters from the lake</h2>
+          <p>New classes, seasonal retreats and a few quiet words from Janis. Once a month at most.</p>
+        </div>
+        <div>
+          <form class="subscribe-form" id="subscribe-form" novalidate>
+            <div class="field">
+              <label for="s-name">First name</label>
+              <input id="s-name" name="name" autocomplete="given-name">
+            </div>
+            <div class="field">
+              <label for="s-email">Email</label>
+              <input id="s-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <button class="btn" type="submit">Subscribe</button>
+          </form>
+          <div id="subscribe-result" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img class="footer-logo" id="footer-logo" alt="Lakeside Retreat" width="200" height="100">
+          <div class="footer-logo-text" id="footer-logo-text" hidden>Lakeside Retreat</div>
+          <p>Yoga, sound healing and lakeside stays in Langford, BC.</p>
+          <div class="social" id="social"></div>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <ul class="footer-links">
+            <li><a href="#classes">Classes</a></li>
+            <li><a href="#healing">Healing</a></li>
+            <li><a href="#passes">Flexi passes</a></li>
+            <li><a href="#stays">Stays</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Visit</h3>
+          <ul class="footer-links" id="footer-visit"></ul>
+        </div>
+        <div>
+          <h3>Studio</h3>
+          <ul class="footer-links">
+            <li><a href="#contact">Contact</a></li>
+            <li><button class="link-btn" type="button" data-book>Book now</button></li>
+            <li><a class="btn btn--line-light btn--sm" href="admin.html">Admin</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span id="footer-copy"></span>
+        <span id="footer-policy"></span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="btn fab" type="button" data-book>Book now</button>
+
+  <dialog class="modal" id="booking-modal" aria-labelledby="booking-title">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <h2 id="booking-title">Book your visit</h2>
+        <button class="modal-close" type="button" data-close aria-label="Close booking">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="booking-body"></div>
+      <div class="modal-foot" id="booking-foot"></div>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toasts" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

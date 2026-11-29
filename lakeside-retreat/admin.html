@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin · Lakeside Retreat</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#425A6D">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-body">
+  <a class="skip-link" href="#admin-main">Skip to content</a>
+  <div class="admin-band" role="note">Demo admin panel. All bookings, messages and subscribers here are test data.</div>
+
+  <header class="admin-header on-dark">
+    <div class="container header-inner">
+      <a class="brand" href="admin.html">
+        <span class="brand-name">Lakeside Retreat</span>
+        <span class="brand-sub">Studio admin</span>
+      </a>
+      <a class="btn btn--outline-light btn--sm" href="index.html">View website</a>
+    </div>
+  </header>
+
+  <nav class="admin-tabs" aria-label="Admin sections">
+    <div class="container" role="tablist" id="admin-tabs">
+      <button type="button" role="tab" id="tab-today" data-tab="today" aria-controls="admin-main">Today</button>
+      <button type="button" role="tab" id="tab-bookings" data-tab="bookings" aria-controls="admin-main">Bookings</button>
+      <button type="button" role="tab" id="tab-classes" data-tab="classes" aria-controls="admin-main">Classes &amp; passes</button>
+      <button type="button" role="tab" id="tab-messages" data-tab="messages" aria-controls="admin-main">Messages</button>
+      <button type="button" role="tab" id="tab-notices" data-tab="notices" aria-controls="admin-main">Notices</button>
+      <button type="button" role="tab" id="tab-more" data-tab="more" aria-controls="admin-main">More</button>
+    </div>
+  </nav>
+
+  <main class="admin-main" id="admin-main" role="tabpanel" tabindex="-1">
+    <div class="container" id="view"></div>
+  </main>
+
+  <dialog class="modal" id="confirm-modal" aria-labelledby="confirm-title" style="width:min(460px, calc(100% - 1.5rem))">
+    <div class="modal-inner">
+      <div class="modal-head"><h2 id="confirm-title" style="font-size:1.5rem"></h2></div>
+      <div class="modal-body"><p id="confirm-text" style="margin:0"></p></div>
+      <div class="modal-foot">
+        <button class="btn btn--ghost btn--sm" type="button" id="confirm-no">Keep it</button>
+        <button class="btn btn--sm" type="button" id="confirm-yes">Confirm</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toasts" role="status" aria-live="polite" style="bottom:1.5rem"></div>
+
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
