@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIXTLI · Café de altura mexicano</title>
+<meta name="claude:search" content="Tienda web de una marca de café mexicano de altura llamada MIXTLI, con seis cafés de origen (Chiapas, Veracruz, Oaxaca, Puebla, Guerrero y Nayarit). Sin carrito: cada café se pide con un botón de WhatsApp. Estilo editorial de lujo oscuro y crema, con un hero de vidrio empañado que se limpia con el cursor, bolsas que sueltan su color y ingredientes que se pueden aventar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: café de altura, editorial y silencioso, como una tienda de lujo pequeña
+   IDEA: la bolsa de MIXTLI vista a través de la ventana empañada de la finca
+   PICTURE: fotos propias de la marca: bolsa en la niebla, taza de barro, patio de secado
+   COLOUR and TYPE: espresso #120D0A, crema #F6F1E8, oro mate #B8893E; Fraunces + Manrope
+   LAYOUT: hero a pantalla completa, fila de seis bolsas, escena de cine, física de ingredientes, banner, footer */
+:root{color-scheme:light dark;--bg:light-dark(#F6F1E8,#16110d);--ink:light-dark(#1d1612,#efe6d8);--mute:light-dark(#6d6158,#a89a8b);--line:light-dark(#e2d8c9,#2c231c);--esp:#120D0A;--cream:#F6F1E8;--gold:#B8893E;--wa:#1f8f4e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.01em;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}img{display:block;max-width:100%}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;font:600 15px Manrope,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn-l{background:var(--cream);color:var(--esp)}.btn-d{background:var(--esp);color:var(--cream)}.btn-wa{background:var(--wa);color:#fff}
+.btn svg{width:18px;height:18px;flex:none}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#loader{position:fixed;inset:0;z-index:99;background:var(--esp);display:grid;place-content:center;text-align:center;transition:opacity .8s .2s,visibility .8s .2s}
+#loader b{font:500 clamp(64px,14vw,150px)/1 Fraunces,serif;letter-spacing:.02em;background:linear-gradient(180deg,#e0b06a,#8f5f2a);-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both}
+#loader small{display:block;margin-top:14px;color:#cdbfae;font-size:13px;letter-spacing:.08em;opacity:.8}
+#loader.out{opacity:0;visibility:hidden}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+header{position:fixed;inset:0 0 auto;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px max(4vw,16px);color:#f3ead9;transition:background .4s,color .4s}
+header.solid{background:color-mix(in srgb,var(--bg) 92%,transparent);color:var(--ink);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header nav{display:flex;gap:22px;font-size:14px}header nav a{text-decoration:none;opacity:.85}header nav a:hover{opacity:1}
+.logo{font:500 26px Fraunces,serif;letter-spacing:.06em;text-decoration:none}
+.hd-r{justify-self:end}.hd-r .btn{min-height:40px;padding:0 16px;font-size:14px}
+@media(max-width:700px){header nav{display:none}header{grid-template-columns:auto 1fr}.hd-r{justify-self:end}}
+</style>
+<div id="loader" aria-hidden="true"><b>MIXTLI</b><small>Café de altura · Hecho en México</small></div>
+<header id="hd">
+  <nav aria-label="Principal"><a href="#cafes">Cafés</a><a href="#origen">Origen</a><a href="#ritual">Ritual</a></nav>
+  <a class="logo" href="#top" aria-label="MIXTLI, inicio">MIXTLI</a>
+  <div class="hd-r"><a class="btn btn-l wa" data-msg="Hola MIXTLI, quiero hacer un pedido de café." href="#">Pedir</a></div>
+</header>
+
+<style>
+#top{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--esp) url(img/hero.webp) 30% center/cover;color:#f3ead9}
+#fog{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,transparent 35%,rgba(10,7,5,.55) 75%),linear-gradient(0deg,rgba(10,7,5,.6),transparent 40%);pointer-events:none}
+.hero-t{position:absolute;right:max(5vw,16px);top:22%;width:min(440px,90vw);pointer-events:none}
+.hero-t h1{font-size:clamp(38px,4.6vw,58px)}
+.hero-t p{color:#d8ccbb;margin:16px 0 26px;max-width:38ch}
+.hero-t .row{display:flex;gap:12px;flex-wrap:wrap;pointer-events:auto}
+.hero-t .ghost{background:transparent;color:#f3ead9;padding:0 6px}
+.giant{position:absolute;right:max(3vw,10px);bottom:-.16em;margin:0;font:500 clamp(84px,17vw,260px)/1 Fraunces,serif;letter-spacing:-.03em;color:#f6efe2;pointer-events:none;display:flex}
+.giant span{display:inline-block;animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+.hero-b{position:absolute;left:max(4vw,16px);bottom:22px;display:flex;gap:18px;align-items:center;font-size:12px;color:#cdbfae;pointer-events:none}
+.hero-b i{font-style:normal;border:1px solid #6a5a4c;border-radius:99px;padding:5px 12px}
+@media(max-width:700px){#top{background-position:22% center}.hero-t{top:auto;bottom:30%;right:16px;left:16px;width:auto}.shade{background:linear-gradient(0deg,rgba(10,7,5,.85) 20%,transparent 70%)}.hero-b{display:none}}
+</style>
+<section id="top" aria-label="MIXTLI Chiapas, nace entre las nubes">
+  <canvas id="fog" aria-hidden="true"></canvas>
+  <div class="shade"></div>
+  <div class="hero-t">
+    <h1>Nace entre las nubes.</h1>
+    <p>Café de altura de Chiapas, cultivado bajo sombra a 1,500 metros y tostado en lotes pequeños. 250&nbsp;g, $320&nbsp;MXN.</p>
+    <div class="row">
+      <a class="btn btn-l wa" data-msg="Hola MIXTLI, quiero pedir el café Chiapas (250 g)." href="#"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>Pedir por WhatsApp</a>
+      <a class="btn ghost" href="#cafes">Ver los seis cafés →</a>
+    </div>
+  </div>
+  <p class="giant" aria-hidden="true" id="giant"></p>
+  <div class="hero-b"><span>Chiapas · Lote CH-07</span><i>Mueve el cursor para limpiar el vidrio</i></div>
+</section>
+
+<style>
+#cafes{padding:clamp(56px,8vw,110px) max(4vw,16px) 40px}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.sec-h h2{font-size:clamp(34px,4.4vw,52px)}.sec-h p{color:var(--mute);margin:0;max-width:40ch}
+.bags{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.5vw,22px);list-style:none;margin:0;padding:0}
+.bag{position:relative;text-align:center;cursor:pointer;background:none;border:0;padding:0;color:inherit;font:inherit;width:100%}
+.bag .stage{position:relative;aspect-ratio:3/5;display:grid;place-items:end center;overflow:hidden;border-radius:4px}
+.bag .pour{position:absolute;left:50%;bottom:-10%;width:180%;aspect-ratio:1;border-radius:50%;background:var(--c);transform:translateX(-50%) scale(0);transform-origin:50% 100%;transition:transform .7s cubic-bezier(.2,.7,.2,1);opacity:.92}
+.bag img{position:relative;width:78%;transition:transform .6s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 18px 14px rgba(40,25,10,.25))}
+.bag:hover .pour,.bag:focus-visible .pour{transform:translateX(-50%) scale(1)}
+.bag:hover img,.bag:focus-visible img{transform:translateY(-6%) rotate(-2deg)}
+.bag .nm{display:block;margin-top:12px;font:500 19px Fraunces,serif}.bag .pr{font-size:14px;color:var(--mute);white-space:nowrap}
+.bag .tl{display:block;font-size:13px;color:var(--mute);line-height:1.35;margin-top:4px;min-height:2.7em}
+.cafes-f{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:34px;padding-top:20px;color:var(--mute)}
+@media(max-width:900px){.bags{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:30px}}
+@media(max-width:480px){.bags{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="cafes" aria-label="Seis cafés">
+  <div class="wrap">
+    <div class="sec-h"><h2>Seis cafés, seis montañas.</h2><p>Cada bolsa viene de una sola región de México. Toca una para ver sus notas y pedirla.</p></div>
+    <ul class="bags" id="bags"></ul>
+    <div class="cafes-f"><span>Pasa el cursor y cada café suelta su color.</span><a class="btn btn-d wa" data-msg="Hola MIXTLI, quiero información de los seis cafés." href="#"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>Pedir por WhatsApp</a></div>
+  </div>
+</section>
+
+<style>
+#ritual{position:relative;min-height:100svh;overflow:hidden;background:var(--esp);color:#f3ead9;display:grid}
+#ritual>img,#steam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#ritual>img{object-position:30% center;filter:brightness(.78)}
+#ritual .shade{background:linear-gradient(90deg,rgba(10,7,5,.1) 25%,rgba(10,7,5,.88) 58%)}
+.rit{position:relative;align-self:center;justify-self:end;width:min(520px,92vw);margin-right:max(5vw,16px);padding:60px 0}
+.rit .k{font-size:13px;color:#cdbfae;margin:0 0 12px}
+.rit h2{font-size:clamp(34px,4.2vw,50px)}
+.words{font:400 clamp(21px,2.2vw,27px)/1.4 Fraunces,serif;margin:22px 0 28px;color:#efe4d2}
+.words span{display:inline-block;opacity:.12;transform:translateY(8px);transition:opacity .6s,transform .6s}
+.words.on span{opacity:1;transform:none}
+.mini{display:inline-flex;align-items:center;gap:14px;padding:10px 18px 10px 10px;border:1px solid #4a3c31;border-radius:999px;text-decoration:none;background:rgba(18,13,10,.5)}
+.mini img{width:34px;height:48px;object-fit:cover;object-position:center 60%}
+.mini b{font-weight:600}.mini small{color:#cdbfae;white-space:nowrap}
+@media(max-width:700px){#ritual .shade{background:linear-gradient(0deg,rgba(10,7,5,.9) 30%,transparent 75%)}.rit{align-self:end;justify-self:center;margin:0}}
+</style>
+<section id="ritual" aria-label="Ritual">
+  <img src="img/taza.webp" alt="Taza de barro negro de Oaxaca con café humeante junto a una bolsa de MIXTLI" loading="lazy">
+  <canvas id="steam" aria-hidden="true"></canvas>
+  <div class="shade"></div>
+  <div class="rit">
+    <p class="k">Ritual · Barro negro de Oaxaca</p>
+    <h2>Mixtli: así le decían a la nube.</h2>
+    <p class="words" id="words">Nuestro café crece dentro de ella, a la sombra de la montaña, donde la niebla hace madurar despacio cada cereza. La taza solo termina lo que empezó la nube.</p>
+    <a class="mini wa" data-msg="Hola MIXTLI, quiero pedir el café Veracruz (250 g)." href="#"><img src="img/bag-veracruz.webp" alt=""><span><b>MIXTLI Veracruz</b><br><small>250 g · $300 MXN</small></span></a>
+  </div>
+</section>
+
+<style>
+#origen{background:#1a130f;color:#f3ead9;padding:clamp(56px,8vw,100px) max(4vw,16px)}
+.ing{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,60px);align-items:center}
+.ing h2{font-size:clamp(34px,4.2vw,50px)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 20px}
+.tabs button{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid #4a3c31;background:none;color:#e9dccb;font:500 14px Manrope,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--cream);color:var(--esp);border-color:var(--cream)}
+#ingTxt{color:#d8ccbb;margin:0 0 18px;max-width:44ch}
+.notes{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 24px;padding:0;list-style:none;color:#cdbfae;font-size:14px}
+.notes li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c,#b8893e);margin-right:7px}
+.pit{position:relative;height:clamp(340px,42vw,480px);border-radius:6px;background:radial-gradient(120% 90% at 50% 0%,#2a1f18,#120d0a);overflow:hidden}
+#phys{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+.pit small{position:absolute;left:16px;top:12px;color:#8d7d6d;font-size:13px;pointer-events:none}
+@media(max-width:800px){.ing{grid-template-columns:1fr}}
+</style>
+<section id="origen" aria-label="Lo que lleva cada café">
+  <div class="wrap ing">
+    <div>
+      <h2>Lo que lleva cada taza.</h2>
+      <div class="tabs" role="tablist" aria-label="Elige un café" id="tabs"></div>
+      <p id="ingTxt"></p>
+      <ul class="notes" id="notes"></ul>
+      <a class="btn btn-wa wa" id="ingWa" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg><span id="ingBtn">Pedir por WhatsApp</span></a>
+    </div>
+    <div class="pit"><canvas id="phys" aria-label="Ingredientes que puedes arrastrar y aventar"></canvas><small>Agarra un ingrediente y aviéntalo.</small></div>
+  </div>
+</section>
+
+<style>
+#prueba{position:relative;min-height:78svh;display:grid;align-items:center;overflow:hidden;color:#f6efe2;background:#3a2a1c}
+#prueba>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% center}
+#prueba::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,13,8,.78) 25%,transparent 65%)}
+.pb{position:relative;z-index:1;width:min(500px,90vw);margin-left:max(5vw,16px)}
+.pb .k{margin:0 0 10px;color:#e3d3bd;font-size:14px}.pb h2{font-size:clamp(34px,4.4vw,52px)}
+.pb p.d{color:#e3d6c4;margin:16px 0 26px}.pb .row{display:flex;gap:12px;flex-wrap:wrap}
+.pb .ghost{background:transparent;color:#f6efe2;border:1px solid rgba(246,239,226,.5)}
+</style>
+<section id="prueba" aria-label="Prueba antes de elegir">
+  <img src="img/patio.webp" alt="Granos de café secándose al sol en un patio de Veracruz, con una bolsa MIXTLI sobre una caja de madera" loading="lazy">
+  <div class="pb">
+    <p class="k">¿No sabes cuál elegir?</p>
+    <h2>Pruébalos en 250&nbsp;g antes de decidir.</h2>
+    <p class="d">Todos los cafés vienen en bolsa de 250 g y de 500 g, en grano o molido para tu cafetera. Escríbenos y te ayudamos a escoger el tuyo.</p>
+    <div class="row">
+      <a class="btn btn-wa wa" data-msg="Hola MIXTLI, ¿me ayudan a elegir un café? Lo preparo en:" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>Pedir por WhatsApp</a>
+      <a class="btn ghost" href="#cafes">Ver los cafés</a>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--esp);color:#cdbfae;padding:48px max(4vw,16px) 30px;font-size:14px}
+.f-bags{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;border-bottom:1px solid #2c231c;padding-bottom:30px}
+.f-bags button{background:none;border:0;color:#e9dccb;cursor:pointer;font:500 17px Fraunces,serif;display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px}
+.f-bags img{height:72px;width:auto}
+.f-mid{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:28px 0}
+.f-mid .logo{color:#f3ead9;font-size:34px}
+.f-mid nav{display:flex;gap:20px;flex-wrap:wrap}.f-mid nav a{text-decoration:none}
+.f-low{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;color:#8d7d6d;font-size:13px}
+@media(max-width:700px){.f-bags{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#fab{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .25s}
+#fab:hover{transform:scale(1.07)}#fab svg{width:28px;height:28px}
+</style>
+<footer>
+  <div class="wrap">
+    <div class="f-bags" id="fbags"></div>
+    <div class="f-mid">
+      <span class="logo">MIXTLI</span>
+      <nav aria-label="Pie de página"><a href="#cafes">Cafés</a><a href="#origen">Origen</a><a href="#ritual">Ritual</a><a href="#prueba">Cómo elegir</a><a class="wa" data-msg="Hola MIXTLI, tengo una pregunta." href="#">Contacto</a></nav>
+    </div>
+    <div class="f-low"><span>© 2026 MIXTLI. Café de altura tostado en Coatepec, Veracruz.</span><span>Pedidos por WhatsApp · Envíos a todo México</span><span>Precios, notas y datos de cada café son de ejemplo.</span></div>
+  </div>
+</footer>
+<a id="fab" class="wa" data-msg="Hola MIXTLI, quiero hacer un pedido." href="#" aria-label="Pedir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg></a>
+
+<style>
+dialog{border:0;padding:0;width:min(880px,94vw);max-height:92svh;border-radius:8px;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(12,8,6,.7);backdrop-filter:blur(4px)}
+.md{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.md-img{background:var(--c);display:grid;place-items:center;padding:30px;min-height:360px}
+.md-img img{max-height:58svh;width:auto;filter:drop-shadow(0 24px 20px rgba(0,0,0,.3))}
+.md-t{padding:clamp(22px,3vw,40px);overflow:auto}
+.md-t h3{font-size:clamp(30px,3.4vw,42px)}.md-t .tl{color:var(--mute);margin:8px 0 18px}
+.md-t dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0 0 20px;font-size:15px}.md-t dt{color:var(--mute)}.md-t dd{margin:0}
+.sz{display:flex;gap:8px;margin:0 0 8px}.sz button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:none;color:inherit;font:600 14px Manrope,sans-serif;cursor:pointer}
+.sz button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.md-pr{font:500 30px Fraunces,serif;margin:12px 0 18px}
+.md-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
+.md-n{font-size:13px;color:var(--mute);margin:14px 0 0}
+@media(max-width:700px){.md{grid-template-columns:1fr}.md-img{min-height:0;padding:20px}.md-img img{max-height:34svh}}
+</style>
+<dialog id="dlg" aria-labelledby="mdName">
+  <button class="md-x" id="mdX" aria-label="Cerrar">×</button>
+  <div class="md">
+    <div class="md-img" id="mdImgBox"><img id="mdImg" alt=""></div>
+    <div class="md-t">
+      <h3 id="mdName"></h3>
+      <p class="tl" id="mdTl"></p>
+      <dl id="mdDl"></dl>
+      <div class="sz" role="group" aria-label="Tamaño"><button data-s="250" aria-pressed="true">250 g</button><button data-s="500" aria-pressed="false">500 g</button></div>
+      <div class="sz" role="group" aria-label="Molienda"><button data-m="en grano" aria-pressed="true">En grano</button><button data-m="molido" aria-pressed="false">Molido</button></div>
+      <p class="md-pr" id="mdPr"></p>
+      <a class="btn btn-wa wa" id="mdWa" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>Pedir por WhatsApp</a>
+      <p class="md-n">Sin carrito: te escribimos para confirmar envío y forma de pago.</p>
+    </div>
+  </div>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3Z"/></symbol></svg>
+
+<script>
+{
+// ===== Tu número de WhatsApp (con código de país, sin + ni espacios). No se muestra en la página. =====
+const WHATSAPP = "5210000000000";
+const waLink = m => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(m);
+
+const C = [
+ {id:"chiapas",n:"Chiapas",c:"#2f5a43",tl:"Niebla de montaña y suelo volcánico.",reg:"Sierra Madre de Chiapas",alt:"1,400–1,700 m",pro:"Lavado",tu:"Medio",notes:["Chocolate amargo","Ciruela","Cacao"],p:[320,580],ing:["cherry","bean","cacao","plum","green"],txt:"Cereza roja madura de cafetales bajo sombra, lavada y secada al sol. Un toque de cacao y ciruela oscura."},
+ {id:"veracruz",n:"Veracruz",c:"#6b4430",tl:"Chocolate y bruma del Golfo.",reg:"Coatepec",alt:"1,200–1,500 m",pro:"Lavado",tu:"Medio",notes:["Chocolate de leche","Nuez","Caramelo"],p:[300,540],ing:["bean","cacao","nut","bean","cherry"],txt:"De las laderas húmedas de Coatepec: grano dulce y redondo, con chocolate de leche y nuez."},
+ {id:"oaxaca",n:"Oaxaca",c:"#9a4630",tl:"Flores silvestres y piloncillo.",reg:"Pluma Hidalgo",alt:"1,300–1,600 m",pro:"Lavado",tu:"Medio claro",notes:["Piloncillo","Azahar","Durazno"],p:[340,620],ing:["pilon","flower","bean","pilon","green"],txt:"Café Pluma de la Sierra Sur. Dulzor de piloncillo y un final floral, como azahar."},
+ {id:"puebla",n:"Puebla",c:"#b2622e",tl:"Canela, naranja y tarde de mercado.",reg:"Sierra Norte, Cuetzalan",alt:"1,000–1,400 m",pro:"Honey",tu:"Medio",notes:["Naranja","Canela","Panela"],p:[320,580],ing:["cinnamon","orange","bean","cinnamon","cherry"],txt:"Proceso honey: se seca con parte de su miel. Sale cítrico, especiado y muy dulce."},
+ {id:"guerrero",n:"Guerrero",c:"#9c7a2e",tl:"Altura, nuez y tierra seca.",reg:"Atoyac de Álvarez",alt:"1,100–1,500 m",pro:"Natural",tu:"Medio oscuro",notes:["Nuez tostada","Tamarindo","Miel"],p:[300,540],ing:["nut","bean","tamarind","bean","nut"],txt:"Secado natural con la cereza entera. Cuerpo pesado, nuez tostada y un toque de tamarindo."},
+ {id:"nayarit",n:"Nayarit Reserva",c:"#2a2320",tl:"Tueste oscuro y miel de agave.",reg:"Sierra de San Blas",alt:"900–1,200 m",pro:"Natural",tu:"Oscuro",notes:["Miel de agave","Cacao oscuro","Anís"],p:[420,760],ing:["honey","star","bean","cacao","bean"],txt:"Nuestra reserva de lote pequeño. Tueste oscuro, intenso, con miel de agave y especias."}
+];
+const img = c => "img/bag-" + c.id + ".webp";
+
+// WhatsApp links
+const setWa = () => document.querySelectorAll("a.wa[data-msg]").forEach(a => { a.href = waLink(a.dataset.msg); a.target = "_blank"; a.rel = "noopener"; });
+setWa();
+
+// Loader + header
+addEventListener("load", () => setTimeout(() => document.getElementById("loader").classList.add("out"), 700));
+setTimeout(() => document.getElementById("loader").classList.add("out"), 3500);
+const hd = document.getElementById("hd");
+const onScroll = () => hd.classList.toggle("solid", scrollY > innerHeight * .8);
+addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+// Giant word
+document.getElementById("giant").innerHTML = [..."Chiapas"].map((l,i) => `<span style="animation-delay:${1 + i*.07}s">${l}</span>`).join("");
+
+// Bags
+document.getElementById("bags").innerHTML = C.map((c,i) => `<li><button class="bag" data-i="${i}" style="--c:${c.c}" aria-label="MIXTLI ${c.n}, $${c.p[0]} MXN. ${c.tl}"><span class="stage"><span class="pour"></span><img src="${img(c)}" alt="" loading="lazy"></span><span class="nm">${c.n}</span><span class="pr">250 g · $${c.p[0]} MXN</span><span class="tl">${c.tl}</span></button></li>`).join("");
+document.getElementById("fbags").innerHTML = C.map((c,i) => `<button data-i="${i}"><img src="${img(c)}" alt="" loading="lazy">${c.n}</button>`).join("");
+
+// Modal
+const dlg = document.getElementById("dlg"); let cur = 0, size = 0, grind = "en grano";
+const mdUpdate = () => {
+  const c = C[cur], g = size ? "500 g" : "250 g";
+  document.getElementById("mdPr").textContent = "$" + c.p[size] + " MXN";
+  document.getElementById("mdWa").href = waLink(`Hola MIXTLI, quiero pedir el café ${c.n}, ${g}, ${grind}.`);
+  document.getElementById("mdWa").target = "_blank";
+};
+const openC = i => {
+  const c = C[cur = i];
+  document.getElementById("mdImgBox").style.setProperty("--c", c.c);
+  document.getElementById("mdImg").src = img(c);
+  document.getElementById("mdName").textContent = "MIXTLI " + c.n;
+  document.getElementById("mdTl").textContent = c.txt;
+  document.getElementById("mdDl").innerHTML = [["Región",c.reg],["Altura",c.alt],["Proceso",c.pro],["Tueste",c.tu],["Notas",c.notes.join(", ")]].map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("");
+  mdUpdate(); dlg.showModal();
+};
+document.addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) openC(+b.dataset.i); });
+document.getElementById("mdX").onclick = () => dlg.close();
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+dlg.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { size = b.dataset.s === "500" ? 1 : 0; dlg.querySelectorAll("[data-s]").forEach(x => x.setAttribute("aria-pressed", x === b)); mdUpdate(); });
+dlg.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { grind = b.dataset.m; dlg.querySelectorAll("[data-m]").forEach(x => x.setAttribute("aria-pressed", x === b)); mdUpdate(); });
+
+// Cover mapping helper (object-fit: cover)
+const cover = (W,H,iw,ih,px) => { const s = Math.max(W/iw, H/ih), dw = iw*s, dh = ih*s; return {s, x:(W-dw)*px, y:(H-dh)/2, dw, dh}; };
+
+// Hero fog: blurred layer you wipe with the cursor; it slowly fogs back (alpha mask at 1/4 size)
+const hero = document.getElementById("top"), fog = document.getElementById("fog"), fx = fog.getContext("2d");
+const mk = document.createElement("canvas"), mx = mk.getContext("2d");
+const fogImg = new Image(); fogImg.src = "img/hero-fog.webp";
+let FW = 0, FH = 0, last = null, heroOn = true;
+const sizeFog = () => { const d = Math.min(devicePixelRatio,1.5); FW = hero.clientWidth; FH = hero.clientHeight; fog.width = FW*d; fog.height = FH*d; fx.setTransform(d,0,0,d,0,0); mk.width = Math.ceil(FW/4); mk.height = Math.ceil(FH/4); mx.fillStyle = "#000"; mx.fillRect(0,0,mk.width,mk.height); };
+new ResizeObserver(sizeFog).observe(hero);
+const render = () => { if (!fogImg.complete || !FW) return; const m = cover(FW,FH,1344,756,innerWidth < 700 ? .22 : .3);
+  fx.globalCompositeOperation = "source-over"; fx.clearRect(0,0,FW,FH); fx.drawImage(fogImg,m.x,m.y,m.dw,m.dh);
+  fx.globalCompositeOperation = "destination-in"; fx.drawImage(mk,0,0,FW,FH); };
+const wipe = (x,y) => { x /= 4; y /= 4; mx.globalCompositeOperation = "destination-out"; const r = Math.max(15, FW*.018);
+  const steps = last ? Math.max(1, Math.ceil(Math.hypot(x-last[0], y-last[1]) / (r*.3))) : 1;
+  for (let k = 1; k <= steps; k++) { const px = last ? last[0]+(x-last[0])*k/steps : x, py = last ? last[1]+(y-last[1])*k/steps : y; const g = mx.createRadialGradient(px,py,0,px,py,r); g.addColorStop(0,"rgba(0,0,0,.8)"); g.addColorStop(1,"rgba(0,0,0,0)"); mx.fillStyle = g; mx.beginPath(); mx.arc(px,py,r,0,7); mx.fill(); }
+  mx.globalCompositeOperation = "source-over"; last = [x,y]; };
+hero.addEventListener("pointermove", e => { const b = hero.getBoundingClientRect(); wipe(e.clientX-b.left, e.clientY-b.top); });
+hero.addEventListener("pointerleave", () => last = null);
+new IntersectionObserver(es => heroOn = es[0].isIntersecting).observe(hero);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reduce) setTimeout(() => { const t0 = performance.now(); const intro = t => { const k = (t - t0) / 1600; if (k < 1) { wipe(FW*(.12 + k*.35), FH*(.5 + Math.sin(k*6)*.08)); requestAnimationFrame(intro); } else last = null; }; requestAnimationFrame(intro); }, 1300);
+let tick = 0; const fogLoop = () => { if (heroOn) { if (++tick % 6 === 0) { mx.fillStyle = "rgba(0,0,0,.025)"; mx.fillRect(0,0,mk.width,mk.height); } render(); } requestAnimationFrame(fogLoop); };
+requestAnimationFrame(fogLoop);
+
+// Steam over the cup
+const rit = document.getElementById("ritual"), st = document.getElementById("steam"), sx = st.getContext("2d");
+let SW = 0, SH = 0, puffs = [], ritOn = false;
+const sizeSteam = () => { SW = rit.clientWidth; SH = rit.clientHeight; st.width = SW; st.height = SH; };
+new ResizeObserver(sizeSteam).observe(rit);
+new IntersectionObserver(es => ritOn = es[0].isIntersecting).observe(rit);
+const steam = () => {
+  if (ritOn && !reduce) {
+    const m = cover(SW,SH,1152,864,.3), ox = m.x + 345*m.s, oy = m.y + 540*m.s;
+    if (puffs.length < 70) puffs.push({x: ox + (Math.random()-.5)*60*m.s, y: oy, r: 8*m.s, a: .16, vx: (Math.random()-.5)*.3, ph: Math.random()*6});
+    sx.clearRect(0,0,SW,SH);
+    for (const p of puffs) { p.y -= .55; p.ph += .02; p.x += p.vx + Math.sin(p.ph)*.35; p.r += .22; p.a *= .989;
+      const g = sx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r); g.addColorStop(0,`rgba(235,228,215,${p.a})`); g.addColorStop(1,"rgba(235,228,215,0)"); sx.fillStyle = g; sx.beginPath(); sx.arc(p.x,p.y,p.r,0,7); sx.fill(); }
+    puffs = puffs.filter(p => p.a > .01);
+  }
+  requestAnimationFrame(steam);
+};
+requestAnimationFrame(steam);
+
+// Word reveal
+const words = document.getElementById("words");
+words.innerHTML = words.textContent.trim().split(/\s+/).map((w,i) => `<span style="transition-delay:${i*45}ms">${w}</span>`).join(" ");
+const wo = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && words.classList.add("on")), {threshold:.4}); wo.observe(words);
+
+// Ingredients: tabs + physics
+const tabs = document.getElementById("tabs");
+tabs.innerHTML = C.map((c,i) => `<button role="tab" id="tab-${c.id}" aria-selected="${i===0}" data-t="${i}">${c.n}</button>`).join("");
+const cv = document.getElementById("phys"), ctx = cv.getContext("2d"); let PW = 0, PH = 0, items = [], physOn = false, held = null, ptr = {x:0,y:0,vx:0,vy:0};
+const R = {bean:20,cherry:19,green:18,cacao:17,plum:23,nut:24,pilon:28,flower:22,cinnamon:30,orange:26,tamarind:28,honey:21,star:24};
+const draw = {
+  bean(r){ctx.fillStyle="#5a3520";ctx.beginPath();ctx.ellipse(0,0,r*.72,r,0,0,7);ctx.fill();ctx.strokeStyle="#2b170c";ctx.lineWidth=r*.14;ctx.beginPath();ctx.moveTo(0,-r*.85);ctx.bezierCurveTo(r*.3,-r*.3,-r*.3,r*.3,0,r*.85);ctx.stroke();ctx.fillStyle="rgba(255,220,180,.18)";ctx.beginPath();ctx.ellipse(-r*.3,-r*.35,r*.18,r*.35,-.3,0,7);ctx.fill();},
+  green(r){ctx.fillStyle="#b9b98a";ctx.beginPath();ctx.ellipse(0,0,r*.72,r,0,0,7);ctx.fill();ctx.strokeStyle="#7d7d55";ctx.lineWidth=r*.12;ctx.beginPath();ctx.moveTo(0,-r*.8);ctx.bezierCurveTo(r*.25,-r*.3,-r*.25,r*.3,0,r*.8);ctx.stroke();},
+  cherry(r){ctx.fillStyle="#a3161c";ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fill();ctx.fillStyle="rgba(255,255,255,.35)";ctx.beginPath();ctx.arc(-r*.35,-r*.35,r*.25,0,7);ctx.fill();ctx.fillStyle="#3a1a10";ctx.beginPath();ctx.arc(0,-r*.85,r*.16,0,7);ctx.fill();},
+  plum(r){ctx.fillStyle="#4a2040";ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fill();ctx.fillStyle="rgba(255,255,255,.22)";ctx.beginPath();ctx.arc(-r*.35,-r*.3,r*.28,0,7);ctx.fill();},
+  cacao(r){ctx.fillStyle="#3b2015";ctx.beginPath();for(let k=0;k<7;k++){const a=k/7*6.283,q=r*(.75+((k*37)%5)/16);ctx.lineTo(Math.cos(a)*q,Math.sin(a)*q);}ctx.closePath();ctx.fill();ctx.fillStyle="rgba(255,200,160,.15)";ctx.fillRect(-r*.4,-r*.4,r*.4,r*.25);},
+  nut(r){ctx.fillStyle="#8a6033";ctx.beginPath();ctx.ellipse(0,0,r,r*.85,0,0,7);ctx.fill();ctx.strokeStyle="#5a3a1c";ctx.lineWidth=2.5;for(let k=-2;k<=2;k++){ctx.beginPath();ctx.moveTo(-r*.8,k*r*.28);for(let x=-r*.8;x<=r*.8;x+=r*.2)ctx.lineTo(x,k*r*.28+Math.sin(x*.5)*3);ctx.stroke();}},
+  pilon(r){ctx.fillStyle="#7a3f17";ctx.beginPath();ctx.moveTo(-r*.55,-r*.8);ctx.lineTo(r*.55,-r*.8);ctx.lineTo(r*.85,r*.8);ctx.lineTo(-r*.85,r*.8);ctx.closePath();ctx.fill();ctx.fillStyle="#a35a24";ctx.fillRect(-r*.55,-r*.8,r*1.1,r*.25);},
+  flower(r){ctx.fillStyle="#f4ecdf";for(let k=0;k<5;k++){ctx.save();ctx.rotate(k*1.2566);ctx.beginPath();ctx.ellipse(0,-r*.5,r*.32,r*.52,0,0,7);ctx.fill();ctx.restore();}ctx.fillStyle="#e0a83a";ctx.beginPath();ctx.arc(0,0,r*.24,0,7);ctx.fill();},
+  cinnamon(r){ctx.fillStyle="#8b4a22";ctx.fillRect(-r,-r*.28,r*2,r*.56);ctx.fillStyle="#a85c2c";ctx.fillRect(-r,-r*.28,r*2,r*.16);ctx.fillStyle="#5b2c12";ctx.beginPath();ctx.ellipse(r,0,r*.12,r*.28,0,0,7);ctx.fill();},
+  orange(r){ctx.strokeStyle="#d9741e";ctx.lineWidth=r*.34;ctx.lineCap="round";ctx.beginPath();ctx.arc(0,r*.3,r*.75,3.6,5.8);ctx.stroke();ctx.strokeStyle="#f2c27a";ctx.lineWidth=r*.1;ctx.beginPath();ctx.arc(0,r*.3,r*.6,3.6,5.8);ctx.stroke();},
+  tamarind(r){ctx.fillStyle="#6b4122";ctx.beginPath();ctx.ellipse(-r*.45,0,r*.45,r*.32,0,0,7);ctx.ellipse(r*.35,0,r*.5,r*.34,0,0,7);ctx.fill();},
+  honey(r){ctx.fillStyle="#d1912a";ctx.beginPath();ctx.moveTo(0,-r);ctx.bezierCurveTo(r*.9,0,r*.8,r,0,r);ctx.bezierCurveTo(-r*.8,r,-r*.9,0,0,-r);ctx.fill();ctx.fillStyle="rgba(255,240,200,.45)";ctx.beginPath();ctx.ellipse(-r*.25,r*.1,r*.12,r*.25,0,0,7);ctx.fill();},
+  star(r){ctx.fillStyle="#6a3a22";ctx.beginPath();for(let k=0;k<16;k++){const a=k/16*6.283,q=k%2?r*.35:r;ctx.lineTo(Math.cos(a)*q,Math.sin(a)*q);}ctx.closePath();ctx.fill();ctx.fillStyle="#3e1f10";ctx.beginPath();ctx.arc(0,0,r*.18,0,7);ctx.fill();}
+};
+const sizePhys = () => { const d = Math.min(devicePixelRatio,2); PW = cv.clientWidth; PH = cv.clientHeight; cv.width = PW*d; cv.height = PH*d; ctx.setTransform(d,0,0,d,0,0); };
+new ResizeObserver(sizePhys).observe(cv);
+new IntersectionObserver(es => physOn = es[0].isIntersecting).observe(cv);
+const fill = i => { items = []; const set = C[i].ing; const sc = PW < 420 ? 1 : 1.35;
+  for (let k = 0; k < 22; k++) { const t = set[k % set.length], r = R[t]*sc; items.push({t, r, x: r + Math.random()*(PW-2*r), y: -40 - k*45, vx: (Math.random()-.5)*2, vy: 0, a: Math.random()*6, va: (Math.random()-.5)*.1}); } };
+const selTab = i => { const c = C[i];
+  tabs.querySelectorAll("button").forEach((b,j) => b.setAttribute("aria-selected", j===i));
+  document.getElementById("ingTxt").textContent = c.txt;
+  document.getElementById("notes").innerHTML = c.notes.map(n => `<li style="--c:${c.c==="#2a2320"?"#b8893e":c.c}">${n}</li>`).join("");
+  const a = document.getElementById("ingWa"); a.href = waLink(`Hola MIXTLI, quiero pedir el café ${c.n} (250 g).`); a.target = "_blank";
+  document.getElementById("ingBtn").textContent = `Pedir ${c.n} · $${c.p[0]}`;
+  fill(i); };
+tabs.addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (b) selTab(+b.dataset.t); });
+tabs.addEventListener("keydown", e => { if (!/Arrow(Left|Right)/.test(e.key)) return; const bs = [...tabs.children], i = bs.findIndex(b => b.getAttribute("aria-selected")==="true"), n = (i + (e.key==="ArrowRight"?1:-1) + bs.length) % bs.length; selTab(n); bs[n].focus(); });
+const pos = e => { const b = cv.getBoundingClientRect(); return {x: e.clientX-b.left, y: e.clientY-b.top}; };
+cv.addEventListener("pointerdown", e => { const p = pos(e); held = items.slice().reverse().find(o => Math.hypot(o.x-p.x, o.y-p.y) < o.r*1.2) || null; if (held) { cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing"; } Object.assign(ptr, p, {vx:0, vy:0}); });
+cv.addEventListener("pointermove", e => { const p = pos(e); ptr.vx = p.x-ptr.x; ptr.vy = p.y-ptr.y; ptr.x = p.x; ptr.y = p.y; });
+const drop = () => { if (held) { held.vx = ptr.vx*1.4; held.vy = ptr.vy*1.4; held.va = ptr.vx*.02; } held = null; cv.style.cursor = "grab"; };
+cv.addEventListener("pointerup", drop); cv.addEventListener("pointercancel", drop);
+const step = () => {
+  if (physOn && PW) {
+    for (const o of items) {
+      if (o === held) { o.vx = ptr.x-o.x; o.vy = ptr.y-o.y; o.x = ptr.x; o.y = ptr.y; continue; }
+      o.vy += .45; o.vx *= .995; o.x += o.vx; o.y += o.vy; o.a += o.va; o.va *= .98;
+      if (o.y > PH-o.r) { o.y = PH-o.r; o.vy *= -.35; o.vx *= .85; o.va = o.vx*.03; }
+      if (o.x < o.r) { o.x = o.r; o.vx *= -.6; } if (o.x > PW-o.r) { o.x = PW-o.r; o.vx *= -.6; }
+      if (o.y < -400) o.y = -400;
+    }
+    for (let i = 0; i < items.length; i++) for (let j = i+1; j < items.length; j++) {
+      const a = items[i], b = items[j], dx = b.x-a.x, dy = b.y-a.y, d = Math.hypot(dx,dy), m = (a.r+b.r)*.9;
+      if (d > 0 && d < m) { const k = (m-d)/d*.5, ox = dx*k, oy = dy*k;
+        if (a !== held) { a.x -= ox; a.y -= oy; } if (b !== held) { b.x += ox; b.y += oy; }
+        const rv = (b.vx-a.vx)*dx/d + (b.vy-a.vy)*dy/d; if (rv < 0) { const im = rv*.6; a.vx += im*dx/d; a.vy += im*dy/d; b.vx -= im*dx/d; b.vy -= im*dy/d; } }
+    }
+    ctx.clearRect(0,0,PW,PH);
+    for (const o of items) { ctx.save(); ctx.translate(o.x,o.y); ctx.fillStyle = "rgba(0,0,0,.25)"; ctx.beginPath(); ctx.ellipse(3,o.r*.8,o.r*.8,o.r*.18,0,0,7); ctx.fill(); ctx.rotate(o.a); draw[o.t](o.r); ctx.restore(); }
+  }
+  requestAnimationFrame(step);
+};
+const start = () => { sizePhys(); selTab(0); requestAnimationFrame(step); };
+if (document.fonts) document.fonts.ready.then(start); else start();
+}
+</script>
+</body>
+</html>
